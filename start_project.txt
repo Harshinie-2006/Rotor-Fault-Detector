@@ -1,0 +1,8 @@
+START STIMULATION:
+      python simulate_sensors.py
+TO RUN BOTH FRONTEND AND BACKEND(in terminal):
+      Start-Process powershell -ArgumentList "-NoExit", "-Command", "python backend/main.py" ; pnpm run dev   
+
+
+
+PS C:\Users\harsh\OneDrive\Desktop\Project\SSN\rotor-fault-detection-dashboard> & c:/Users/harsh/OneDrive/Desktop/Project/SSN/rotor-fault-detection-dashboard/.venv/Scripts/Activate.ps1

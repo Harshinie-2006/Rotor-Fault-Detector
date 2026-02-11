@@ -1,0 +1,144 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                  ROTOR FAULT DETECTION - QUICK REFERENCE                     ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🚀 QUICK START (3 Steps)                                                     │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  1. Start Backend:        python backend/main.py
+  2. Start Frontend:       pnpm run dev
+  3. Start Simulator:      python backend/simulate_sensors.py
+
+  ✓ Open Dashboard:        http://localhost:3000
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🔧 SENSOR SIMULATOR - MENU OPTIONS                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Option 1: Normal Operation      → Healthy rotor (Health: 90-95%)
+  Option 2: Warning State         → Slight issues (Health: 70%)
+  Option 3: Critical State        → Major faults (Health: 40%)
+  Option 4: Inject 10 Warnings    → Quick warning test
+  Option 5: Inject 10 Critical    → Quick fault test
+  Option 6: Manual Input          → Custom sensor values
+  Option 7: View Stats            → See current data
+  Option 8: Clear Data            → Delete all data
+  Option 9: Exit                  → Quit simulator
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📊 SENSOR RANGES                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ┌─────────────┬──────────────┬──────────────┬──────────────┐
+  │   Sensor    │    Normal    │   Warning    │   Critical   │
+  ├─────────────┼──────────────┼──────────────┼──────────────┤
+  │ Vibration X │   2.0 ± 0.5  │   5.0 ± 1.0  │   8.0 ± 2.0  │
+  │ Vibration Y │   2.0 ± 0.5  │   5.0 ± 1.0  │   8.0 ± 2.0  │
+  │ Vibration Z │   1.5 ± 0.3  │   3.0 ± 0.5  │   6.0 ± 1.0  │
+  │ Acoustic dB │  75.0 ± 2.0  │  82.0 ± 3.0  │  95.0 ± 5.0  │
+  │ Proximity mm│   6.0 ± 0.1  │   6.5 ± 0.3  │   7.5 ± 1.0  │
+  └─────────────┴──────────────┴──────────────┴──────────────┘
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🎯 COMMON WORKFLOWS                                                          │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  DEMO NORMAL OPERATION:
+    1. Run simulator → Option 1
+    2. Wait 60 seconds
+    3. Dashboard shows green status
+
+  DEMO FAULT DETECTION:
+    1. Run simulator → Option 1 (30s)
+    2. Press Ctrl+C
+    3. Select Option 5 (Inject Critical)
+    4. Dashboard turns red
+
+  DEMO RECOVERY:
+    1. After fault injection
+    2. Select Option 1 again
+    3. Watch health improve
+
+  CUSTOM TESTING:
+    1. Select Option 6
+    2. Enter your values
+    3. See prediction
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📁 IMPORTANT FILES                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  backend/main.py                  → Backend API server
+  backend/simulate_sensors.py      → Sensor simulator
+  backend/data/sensor_data.xlsx    → Generated sensor data
+  
+  SENSOR_SIMULATION_GUIDE.md       → Detailed simulator guide
+  MOCK_DATA_REMOVAL_SUMMARY.md     → What changed
+  README.md                        → Main documentation
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🌐 URLS                                                                      │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Frontend:     http://localhost:3000
+  Backend API:  http://localhost:8000
+  API Docs:     http://localhost:8000/docs
+  Health Check: http://localhost:8000/health
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ⚡ KEYBOARD SHORTCUTS                                                        │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Ctrl+C        → Stop continuous simulation
+  Ctrl+C        → Exit simulator (from menu)
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 🐛 TROUBLESHOOTING                                                           │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  "No sensor data available"
+    → Run simulator first (Option 1)
+
+  Dashboard shows empty charts
+    → Check backend/data/sensor_data.xlsx exists
+    → Run simulator for 30+ seconds
+
+  Simulator won't start
+    → pip install pandas openpyxl numpy
+
+  Port already in use
+    → Kill existing process or use different port
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ✅ WHAT'S NEW                                                                │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  ✓ All mock data removed from backend
+  ✓ Real sensor simulation system
+  ✓ Interactive menu with 9 options
+  ✓ Heuristic-based predictions
+  ✓ Fault injection for testing
+  ✓ Manual input mode
+  ✓ Data statistics viewer
+  ✓ Proper error messages
+
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ 📚 DOCUMENTATION                                                             │
+└──────────────────────────────────────────────────────────────────────────────┘
+
+  Quick Start:      README.md (Sensor Simulation section)
+  Detailed Guide:   SENSOR_SIMULATION_GUIDE.md
+  Changes Made:     MOCK_DATA_REMOVAL_SUMMARY.md
+  Setup Guide:      SETUP.md
+  Quick Setup:      QUICKSTART.md
+
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                           READY TO START! 🚀                                 ║
+║                                                                              ║
+║  1. python backend/main.py                                                   ║
+║  2. pnpm run dev                                                             ║
+║  3. python backend/simulate_sensors.py                                       ║
+║                                                                              ║
+║  Then select Option 1 and watch the magic happen! ✨                         ║
+╚══════════════════════════════════════════════════════════════════════════════╝
