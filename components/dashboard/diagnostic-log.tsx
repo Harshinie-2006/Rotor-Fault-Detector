@@ -3,7 +3,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { Badge } from '@/components/ui/badge'
-import { AlertCircle, Info, CheckCircle2 } from 'lucide-react'
+import { AlertCircle, Info, CheckCircle2, ListFilter, Terminal } from 'lucide-react'
 import { useState } from 'react'
 
 interface LogEntry {
@@ -68,46 +68,55 @@ export default function DiagnosticLog() {
   const getIcon = (type: LogEntry['type']) => {
     switch (type) {
       case 'success':
-        return <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-accent" />
+        return <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-500" />
       case 'warning':
-        return <AlertCircle className="w-4 h-4 flex-shrink-0 text-destructive" />
+        return <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-500" />
       case 'info':
       default:
-        return <Info className="w-4 h-4 flex-shrink-0 text-muted-foreground" />
+        return <Info className="w-4 h-4 flex-shrink-0 text-blue-500" />
     }
   }
 
   const getBadgeColor = (type: LogEntry['type']) => {
     switch (type) {
       case 'success':
-        return 'bg-accent/10 text-accent border-accent/30'
+        return 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
       case 'warning':
-        return 'bg-destructive/10 text-destructive border-destructive/30'
+        return 'bg-rose-500/10 text-rose-500 border-rose-500/30'
       case 'info':
       default:
-        return 'bg-muted text-muted-foreground border-border'
+        return 'bg-blue-500/10 text-blue-500 border-blue-500/30'
     }
   }
 
   return (
-    <Card className="bg-card border-border h-full flex flex-col">
-      <CardHeader className="pb-3">
-        <CardTitle className="text-base font-semibold">System Events</CardTitle>
+    <Card className="bg-card/50 border-border/50 backdrop-blur-sm h-full flex flex-col shadow-xl rounded-2xl overflow-hidden">
+      <CardHeader className="pb-4 border-b border-border/50 bg-secondary/10 flex flex-row items-center justify-between">
+        <CardTitle className="text-lg font-bold flex items-center gap-2">
+          <Terminal className="w-5 h-5 text-accent" />
+          Diagnostics
+        </CardTitle>
+        <ListFilter className="w-4 h-4 text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
       </CardHeader>
-      <CardContent className="flex-1 flex flex-col">
-        <ScrollArea className="flex-1 h-96 pr-4">
-          <div className="space-y-3">
+      <CardContent className="flex-1 flex flex-col p-0">
+        <ScrollArea className="flex-1 h-[600px] p-6">
+          <div className="space-y-6">
             {logs.map((log) => (
-              <div key={log.id} className="flex gap-3 pb-3 border-b border-border last:border-b-0">
-                {getIcon(log.type)}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-start gap-2 justify-between">
-                    <span className="text-xs text-muted-foreground">{log.timestamp}</span>
-                    <Badge variant="outline" className={`text-xs ${getBadgeColor(log.type)}`}>
+              <div key={log.id} className="flex gap-4 group">
+                <div className="flex flex-col items-center">
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center ${getBadgeColor(log.type)}`}>
+                    {getIcon(log.type)}
+                  </div>
+                  <div className="w-px h-full bg-border mt-2 group-last:hidden" />
+                </div>
+                <div className="flex-1 min-w-0 pb-6">
+                  <div className="flex items-center gap-2 justify-between mb-1">
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground">{log.timestamp}</span>
+                    <Badge variant="outline" className={`text-[10px] font-bold px-1.5 py-0 rounded-md ${getBadgeColor(log.type)}`}>
                       {log.type}
                     </Badge>
                   </div>
-                  <p className="text-sm text-foreground mt-1 break-words">{log.message}</p>
+                  <p className="text-sm font-medium text-foreground/90 leading-relaxed">{log.message}</p>
                 </div>
               </div>
             ))}
@@ -117,3 +126,4 @@ export default function DiagnosticLog() {
     </Card>
   )
 }
+
